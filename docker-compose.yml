@@ -1,0 +1,29 @@
+version: '3'
+services:
+  # The Shared Database
+  redis:
+    image: "redis:alpine"
+    ports:
+      - "6379:6379"
+
+  # Chat Server Instance 1
+  server1:
+    build: .
+    environment:
+      - REDIS_HOST=redis
+      - PORT=6000
+    ports:
+      - "6000:6000"  # Maps localhost:6000 -> container:6000
+    depends_on:
+      - redis
+
+  # Chat Server Instance 2
+  server2:
+    build: .
+    environment:
+      - REDIS_HOST=redis
+      - PORT=6000      # Inside the container, it still listens on 6000
+    ports:
+      - "6001:6000"    # Maps localhost:6001 -> container:6000
+    depends_on:
+      - redis

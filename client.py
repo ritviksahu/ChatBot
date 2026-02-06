@@ -7,6 +7,7 @@ HOST = '127.0.0.1'
 # If testing with Docker, you might map ports differently, e.g., 6000
 PORT = 6001
 
+
 def receive_messages(sock):
     while True:
         try:
@@ -20,8 +21,6 @@ def receive_messages(sock):
     sys.exit()
 
 def main():
-    # --- PART 7: TLS Setup ---
-    # Create a context that doesn't verify the self-signed cert strictly for testing
     context = ssl.create_default_context()
     context.check_hostname = False
     context.verify_mode = ssl.CERT_NONE
@@ -29,7 +28,6 @@ def main():
     raw_sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     
     try:
-        # Wrap the socket
         client = context.wrap_socket(raw_sock, server_hostname=HOST)
         client.connect((HOST, PORT))
     except Exception as e:
